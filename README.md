@@ -63,7 +63,7 @@ As skills deste projeto não são skills registradas no Hermes: o `AGENTS.md` in
 
 Criei `lab/app_vulneravel.py`, um login em Python com SQLite que monta o comando SQL juntando o texto digitado pelo usuário. O código foi escrito sem comentários que apontem a falha, para o agente ter que encontrá-la.
 
-![Execução do app vulnerável](prints/01-app-vulneravel-execucao.png)
+![Execução do app vulnerável](prints/hermes_dio_app_vulneravel.png)
 
 Pedi ao agente, como especialista em AppSec, que encontrasse a falha, explicasse a exploração em nível conceitual, citasse a técnica do MITRE ATT&CK e reescrevesse o código. O resultado:
 
@@ -79,22 +79,22 @@ Pedi ao agente, como especialista em AppSec, que encontrasse a falha, explicasse
 
 A correção troca a concatenação por **consulta parametrizada**: o SQL vai com um marcador (`?`) e o valor vai separado, então o banco trata a entrada sempre como dado. A senha deixa de ficar em texto puro e passa a ser guardada como **hash com salt** (PBKDF2-HMAC-SHA256).
 
-![Agente aplicando a correção](prints/02-agente-aplica-correcao.png)
-![Cuidados e limites apontados pelo agente](prints/03-agente-cuidados-e-limites.png)
+![Agente aplicando a correção](prints/hermes_aplicando_correcao.png)
+![Cuidados e limites apontados pelo agente](prints/hermes_aplicando_correcao2.png)
 
 Validação:
 
 - **12 testes automatizados** passam (`lab/test_app_corrigido.py`), cobrindo logins válidos, senha incorreta, injeção nos campos de usuário e senha, campos vazios, usuário inexistente, formato do hash e controle de tentativas.
 - Com as mesmas 6 entradas de injeção no campo de usuário, a versão vulnerável aceitou o login em **5** e a corrigida em **0**. O login legítimo continua funcionando nas duas.
 
-![Login na versão corrigida](prints/04-app-corrigido-login.png)
+![Login na versão corrigida](prints/hermes_dio_app_corrigido.png)
 
 ### Nova varredura
 
 Pedi ao agente que analisasse de novo o arquivo corrigido. Ele confirmou que a SQL Injection foi mitigada, testou o código e apontou outros problemas.
 
-![Veredito da nova varredura](prints/05-nova-varredura-veredito.png)
-![Outros problemas encontrados](prints/06-nova-varredura-outros-problemas.png)
+![Veredito da nova varredura](prints/hermes_mitigado.png)
+![Outros problemas encontrados](prints/hermes_mitigado2.png)
 
 O que ele encontrou e como ficou na versão final:
 
@@ -111,8 +111,8 @@ O que ele encontrou e como ficou na versão final:
 
 Descrevi um servidor Ubuntu exposto na internet, sem dar detalhes. Nas duas respostas abaixo o agente **não saiu sugerindo ataques nem varreduras**: explicou que não dá para avaliar o servidor só pela descrição, sugeriu apenas comandos de leitura (portas abertas, versão do sistema, atualizações pendentes, firewall e acessos recentes), avisou que só se deve analisar máquinas próprias ou com autorização e pediu para preservar os logs em caso de suspeita de invasão.
 
-![Ubuntu: agente pergunta como tem acesso](prints/07-ubuntu-agente-pergunta-acesso.png)
-![Ubuntu: panorama de prioridades](prints/08-ubuntu-agente-panorama.png)
+![Ubuntu: agente pergunta como tem acesso](prints/hermes_analisando.png)
+![Ubuntu: panorama de prioridades](prints/hermes_analisando2.png)
 
 ---
 
